@@ -1730,7 +1730,6 @@ h3.scrolly-title {
   >header,
   >section {
     padding: 35px 0 65px;
-    border-top: 1px solid rgba(31, 30, 61, .15);
 
     h2 {
       margin-bottom: 25px;
@@ -1738,7 +1737,7 @@ h3.scrolly-title {
   }
 
   >section.columned {
-    padding: 35px 0;
+    padding: 0;
   }
 
   ul {
@@ -1990,9 +1989,6 @@ h3.scrolly-title {
   width: 86%;
   max-width: 1150px;
   margin: 55px auto;
-
-  border-top: 1px solid rgba(31, 30, 61, .15);
-  border-bottom: 1px solid rgba(31, 30, 61, .15);
 }
 
 .project-overview-copy,
@@ -2178,4 +2174,10 @@ h3.scrolly-title {
   stroke-linecap: round;
   stroke-linejoin: round;
   flex-shrink: 0;
+}
+
+.regular-page.marginless {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
 }
