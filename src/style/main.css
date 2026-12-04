@@ -793,6 +793,27 @@ h3.scrolly-title {
    ABOUT: INTRODUCTION
 ===================================== */
 
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.section-title-img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.section-title h2 {
+  margin: 0;
+  line-height: 1;
+}
+
 .about-intro-layout {
   display: grid;
   grid-template-columns: 3fr 1fr;
@@ -933,7 +954,7 @@ h3.scrolly-title {
   font-size: 23px;
 }
 
-.testimonial-author {
+/*.testimonial-author {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -947,7 +968,7 @@ h3.scrolly-title {
 .testimonial-author strong {
   color: #302e35;
   font-size: 15px;
-}
+}*/
 
 .testimonial-toggle {
   /* display: none; */
@@ -959,6 +980,38 @@ h3.scrolly-title {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* testimonial image test*/
+
+.testimonial-author {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.testimonial-author-img {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
+.testimonial-author-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  text-align: left;
+}
+
+.testimonial-author-info strong,
+.testimonial-author-info span {
+  display: block;
 }
 
 /* =====================================
