@@ -1650,7 +1650,6 @@ h3.scrolly-title {
   display: block;
   position: relative;
   width: 100%;
-  min-height: 100%;
   height: auto;
   padding: 110px 0 65px;
   overflow: visible;
@@ -2140,24 +2139,43 @@ h3.scrolly-title {
   }
 }
 
-.project-footer .back-to-top {
+.project-footer .back-to-top,
+.project-footer .project-footer-contact {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+
+  padding: 12px 24px;
+  border: 1px solid #1F1E3D;
+  border-radius: 30px;
+
+  background: transparent;
+  color: #1F1E3D;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
 }
 
-.project-footer .back-to-top svg {
+.project-footer .back-to-top:hover,
+.project-footer .project-footer-contact:hover {
+  background: #1F1E3D;
+  color: white;
+}
+
+.project-footer .back-to-top svg,
+.project-footer .project-footer-contact svg {
   width: 17px;
   height: 17px;
   fill: none;
-  stroke: #000;
+  stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
   flex-shrink: 0;
-}
-
-.project-footer .back-to-top:hover svg {
-  stroke: #fff;
 }

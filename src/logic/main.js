@@ -846,7 +846,7 @@ async function initializeScrolly(slideElement) {
     const traditionalHeight =
       traditionalWrapper?.offsetHeight || 0;
 
-    const footerBuffer = 1.2; // Additional scroll space in viewport units
+    const footerBuffer = 1.5; // Additional scroll space in viewport units
 
     story.style.height =
       `${traditionalHeight + (totalScrollUnits + footerBuffer) * vh}px`;
@@ -1942,7 +1942,6 @@ function checkScrollForNav() {
   // ==========================================
   const story = document.querySelector(".scrolly-story");
   const endActions = document.getElementById("scrolly-end-actions");
-  const backToTop = document.getElementById("back-to-top");
 
   function updateEndActions() {
     if (!story || !endActions) return;
@@ -1951,8 +1950,18 @@ function checkScrollForNav() {
     endActions.classList.toggle("visible", finished);
   }
 
-  backToTop?.addEventListener("click", () => {
-    document.scrollTo({ top: 0 });
+  // Back to top — scroll the individual project slide.
+  document.querySelectorAll(
+    ".project-footer button.back-to-top"
+  ).forEach(button => {
+    button.addEventListener("click", () => {
+      const slide = button.closest(".slide");
+
+      slide?.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? "auto" : "smooth"
+      });
+    });
   });
 
   // Capture scroll events from nested slide containers as well.
