@@ -1727,11 +1727,6 @@ h3.scrolly-title {
     line-height: 1.2;
   }
 
-  h3 {
-    font-size: 20px;
-    font-weight: 600;
-  }
-
   /* Section spacing */
   >header,
   >section {
@@ -1741,6 +1736,10 @@ h3.scrolly-title {
     h2 {
       margin-bottom: 25px;
     }
+  }
+
+  >section.columned {
+    padding: 35px 0;
   }
 
   ul {
@@ -1977,4 +1976,188 @@ h3.scrolly-title {
 .slide object,
 .slide svg {
   transition: transform 0.15s ease;
+}
+
+/* =====================================
+   PROJECT OVERVIEW
+===================================== */
+
+.regular-page > .project-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  align-items: start;
+
+  width: 86%;
+  max-width: 1150px;
+  margin: 55px auto;
+
+  border-top: 1px solid rgba(31, 30, 61, .15);
+  border-bottom: 1px solid rgba(31, 30, 61, .15);
+}
+
+.project-overview-copy,
+.project-overview-points {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+
+/* Override the global scrolly-title positioning */
+.project-overview h3.scrolly-title {
+  position: relative;
+  top: auto;
+  left: auto;
+  z-index: auto;
+
+  display: block;
+  width: 100%;
+  max-width: none;
+
+  margin: 0 0 25px;
+  padding: 0;
+
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .regular-page > .project-overview {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    margin: 35px auto;
+    padding: 35px 0;
+  }
+
+  .project-overview h3.scrolly-title {
+    font-size: 22px;
+  }
+}
+
+/* ==========================================
+   PROJECT FOOTER
+========================================== */
+
+.project-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 86%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 45px 0;
+  pointer-events: auto;
+}
+
+.project-footer-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  color: #1F1E3D;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color .2s ease;
+}
+
+.project-footer-contact:hover {
+  color: #ed1a76;
+}
+
+.back-to-top {
+  padding: 12px 24px;
+
+  border: 1px solid #1F1E3D;
+  border-radius: 30px;
+
+  background: transparent;
+  color: #1F1E3D;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background .2s ease,
+    color .2s ease;
+}
+
+.back-to-top:hover {
+  background: #1F1E3D;
+  color: white;
+}
+
+
+/* ==========================================
+   RESPONSIVE PROJECT SECTIONS
+========================================== */
+
+@media (max-width: 800px) {
+  .regular-page .project-overview {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 30px 0 40px;
+  }
+
+  .project-overview-copy p {
+    max-width: none;
+  }
+
+  .project-footer {
+    width: 88%;
+    padding: 40px 0 35px;
+  }
+
+  .project-footer-contact {
+    font-size: 24px;
+  }
+
+  .project-footer-contact img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .back-to-top {
+    padding: 10px 17px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 450px) {
+  .project-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 25px;
+  }
+}
+
+.project-footer .back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.project-footer .back-to-top svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: #000;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.project-footer .back-to-top:hover svg {
+  stroke: #fff;
 }

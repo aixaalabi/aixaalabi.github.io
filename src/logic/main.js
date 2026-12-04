@@ -15,11 +15,11 @@ const slides = [
     title: "Media Dashboard",
     template: "template-project-1",
     type: "scrolly",
-    bg: "#F0F4F7"
+    bg: "#fefefe"
   },
   {
     title: "Profile Uploads",
-    bg: "#d8dce5",
+    bg: "#fefefe",
     template: "template-project-2",
     type: "scrolly"
   },
@@ -415,6 +415,38 @@ async function initializeScrolly(slideElement) {
     });
 
   const story = slideElement.querySelector(".scrolly-story");
+  const projectFooter = slideElement.querySelector(".project-footer");
+
+  if (projectFooter) {
+    const backToTop = projectFooter.querySelector(".back-to-top");
+
+    backToTop?.addEventListener("click", () => {
+      slideElement.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? "auto" : "smooth"
+      });
+    });
+
+    // Observe the footer relative to its own scrolling slide.
+    // This is independent of the SVG animation timeline.
+    const footerObserver = new IntersectionObserver(
+      ([entry]) => {
+        projectFooter.classList.toggle(
+          "visible",
+          entry.isIntersecting
+        );
+      },
+      {
+        root: slideElement,
+        threshold: 0.01
+      }
+    );
+
+    footerObserver.observe(projectFooter);
+
+    slideElement._footerObserver?.disconnect();
+    slideElement._footerObserver = footerObserver;
+  }
   const visual = slideElement.querySelector(".scrolly-visual");
   const loader = slideElement.querySelector(".scrolly-loader");
   const steps = [...slideElement.querySelectorAll(".scrolly-step")];
@@ -814,8 +846,10 @@ async function initializeScrolly(slideElement) {
     const traditionalHeight =
       traditionalWrapper?.offsetHeight || 0;
 
+    const footerBuffer = 1.2; // Additional scroll space in viewport units
+
     story.style.height =
-      `${traditionalHeight + (totalScrollUnits + 1) * vh}px`;
+      `${traditionalHeight + (totalScrollUnits + footerBuffer) * vh}px`;
   }
 
   setStoryHeight();
@@ -1098,6 +1132,9 @@ async function initializeScrolly(slideElement) {
   slideElement.classList.remove("is-loading");
 
   updateScrolly();
+
+  slideElement._footerObserver?.disconnect();
+  slideElement._footerObserver = null;
 }
 
 async function initializeAixaBackground() {
